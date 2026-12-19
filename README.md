@@ -1,83 +1,105 @@
+<div align="center">
+
+<img src="extension/icons/icon128.png" width="96" alt="">
+
 # Retract Pending Follow Requests for Instagram
 
-> GitHub: `retract-pending-follow-requests-for-instagram` · Retract your pending Instagram follow requests in bulk from your data-export JSON (Chrome/Edge extension, Turkish and English UI).
+**Clean up the follow requests you sent that are still waiting, in bulk, from your own data export.**
+
+Chrome / Edge extension · Manifest V3 · English & Turkish UI · [MIT](LICENSE)
+
+**English** · [Türkçe](README.tr.md)
+
+</div>
 
 > [!IMPORTANT]
-> **Resmî olmayan (unofficial) bir araçtır.** Instagram veya Meta ile bağlantılı değildir. Otomatik işlemler Instagram'ın kullanım koşullarına aykırı olabilir; [risklere](#riskler) bakın.
->
-> **Unofficial tool.** Not affiliated with, endorsed by, or sponsored by Instagram or Meta. Automation may violate Instagram's Terms of Use; use at your own risk.
+> **This is an unofficial tool.** It is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Automation may violate Instagram's Terms of Use and your account may be restricted. Read [Risks](#risks) first and use it at your own risk.
 
-## Quick start (English)
+## Features
 
-1. Request your data from Instagram (Accounts Center → Your information and permissions → Download your information) in **JSON** format and find `pending_follow_requests.json`.
-2. Open `chrome://extensions`, enable **Developer mode**, click **Load unpacked** and choose the `extension` folder.
-3. Log in to Instagram in the same Chrome profile, click the extension icon, load the file, then use **Try with 1 person first** before **Start**.
+- **Runs in your own browser.** Uses the session you are already logged in to: no password, no server, your list is never sent anywhere.
+- **Hands-off.** Press Start once; it works through the list in a background tab, with a live countdown.
+- **Careful by default.** 30–75 seconds between requests, 80 per day, resumes by itself after midnight. It stops immediately on login, verification or restriction screens.
+- **Safe to try.** "Try with 1 person first" processes exactly one person.
+- **You stay in control.** Search, multi-status filter, per-person selection, pause and resume.
+- **Results you can keep.** Download as CSV or Excel.
+- **Desktop notifications** for the events you choose.
 
-The extension uses your existing browser session: it never asks for your password and never sends your list anywhere. The detailed documentation below is in Turkish; the interface itself is available in English.
+## Get your request list
 
-Gönderdiğiniz ve hâlâ bekleyen Instagram takip isteklerini, indirdiğiniz JSON listesinden sırayla geri alan Chrome/Edge eklentisi. Kendi tarayıcınızdaki açık oturumu kullanır: şifre istemez, listeyi hiçbir yere göndermez.
+1. In Instagram, open **Accounts Center → Your information and permissions → Download your information**.
+2. Request the data in **JSON** format.
+3. From the archive you receive, take `pending_follow_requests.json`.
 
-## Listeyi indirme
+This file is personal data. Do not share it or commit it to a repository. Menu names may change as Instagram updates its interface.
 
-Instagram'da Hesap Merkezi → Bilgilerin ve izinlerin → Bilgilerini indir yolundan verilerinizi **JSON** biçiminde isteyin. Gelen arşivdeki `pending_follow_requests.json` dosyasını kullanacaksınız. Bu dosya kişisel veridir, kimseyle paylaşmayın ve depoya eklemeyin.
+## Install
 
-## Kurulum
+The extension is not on the Chrome Web Store; load it from source.
 
-1. Chrome'da `chrome://extensions` adresini açın ve **Geliştirici modu**nu etkinleştirin.
-2. **Paketlenmemiş öğe yükle** ile bu projedeki `extension` klasörünü seçin.
-3. Aynı Chrome profilinde, listenin ait olduğu Instagram hesabına giriş yapın.
+1. Download or clone this repository.
+2. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
+3. Click **Load unpacked** and select the `extension` folder.
+4. Log in to Instagram in the same browser profile, with the account the list belongs to.
 
-## Kullanım
+## Usage
 
-1. Eklenti simgesine tıklayın ve `pending_follow_requests.json` dosyasını seçin.
-2. Geri almak istemediğiniz kişilerin işaretini kaldırın.
-3. **Önce 1 kişiyle dene** ile başlayın ve sonucu Instagram'da kontrol edin.
-4. **Başlat**'a basın. Açılan Instagram sekmesini kapatmayın ve başka iş için kullanmayın. Bilgisayar uykuya geçerse işlem durur, uyanınca sürer.
+1. Click the extension icon and choose `pending_follow_requests.json`, or drag it onto the page.
+2. Untick the people whose requests you want to keep.
+3. Press **Try with 1 person first** and check the result on Instagram.
+4. Press **Start**. Leave the Instagram tab open and do not use it for anything else.
 
-Günlük sınıra ulaşınca bekler ve gece yarısından sonra kendiliğinden devam eder. Chrome kapanırsa, yeniden açıldığında kaldığı yerden sürer. Durdurmak için **Duraklat**'a basın.
+The process pauses while your computer sleeps and continues when it wakes. If the browser is closed, it picks up where it left off the next time it opens. Press **Pause** to stop.
 
-Çalışırken Instagram sekmesi arka planda açılır; kapatmayın. Chrome'un Bellek Tasarrufu ayarında `instagram.com`'u hariç tutun, yoksa sekme uyutulabilir.
+> [!TIP]
+> Add `instagram.com` to the exceptions of Chrome's Memory Saver, otherwise the background tab may be put to sleep.
 
-**Bildirimler:** Varsayılan olarak yalnızca sizden bir şey beklenen durumlarda (giriş veya doğrulama gerekli, Instagram kısıtlaması, art arda hata) ve her şey bittiğinde masaüstü bildirimi gelir. Günlük sınır ve deneme bitişi bildirimleri kapalıdır. Hangilerinin geleceğini eklenti sayfasındaki **Ayarlar** düğmesinden seçebilirsiniz. Bildirime tıklayınca eklenti sayfası açılır.
+**Notifications.** By default you are notified only when something needs you (login or verification, a restriction, repeated errors) and when everything is finished. Change this under **Settings**.
 
-**Sonuçları indirme:** Listenin altındaki çubukta "Sonuçları indir:" yanındaki **CSV** veya **Excel** düğmesine basın. Kullanıcı adı, ad, istek tarihi, durum, not ve işlem zamanı yer alır. "Listeyi temizle"den önce indirmenizi öneririm.
+**Language.** The interface follows your browser language (Turkish, otherwise English). Change it under **Settings → Language**.
 
-## Ne yapar, ne yapmaz
+## What it does and does not do
 
-- Her kişinin profilini açar ve yalnızca butonda "İstek Gönderildi" / "Requested" yazıyorsa isteği geri alır.
-- İsteğinizi kabul etmiş kişileri takipten çıkarmaz.
-- Sizi engellemiş, silinmiş veya adı değişmiş hesapları işaretleyip geçer. Art arda 8 tanesi çıkarsa Instagram'ın resmi hesabını açarak profillerin yüklendiğini doğrular. Yüklenmiyorsa durur ve bu kişileri yeniden "Bekliyor" yapar.
-- Instagram kısıtlama, doğrulama veya giriş ekranı gösterirse hemen durur.
-- Türkçe ve İngilizce Instagram arayüzünü destekler.
+- It opens each profile and retracts the request only if the button says "Requested" / "İstek Gönderildi".
+- It never unfollows people who have accepted your request.
+- Accounts that were deleted, renamed or have blocked you are marked and skipped. After 8 such accounts in a row it opens Instagram's official account to check that profiles still load; if they do not, it stops and sets those people back to "Pending".
+- It stops after 3 errors in a row.
+- It works with the English and Turkish Instagram interfaces.
 
-## Riskler
+## Risks
 
-Instagram'ın kullanım koşulları otomatik işlemleri kısıtlar. Hesabınıza geçici işlem engeli veya başka bir yaptırım gelebilir. Varsayılan hız (30–75 saniye arayla, günde 80) temkinli bir tahmindir, garanti değildir. "Kısıtladı" uyarısı alırsanız en az 24–48 saat ara verin.
+Instagram's terms restrict automated actions. You may get a temporary action block or another penalty. The default pace is a cautious guess, not a guarantee. If Instagram says it has restricted you, wait at least 24–48 hours.
 
-## Sorun giderme
+## Permissions
 
-"Onay butonu bulunamadı" veya "Profil durumu okunamadı" hatası alıyorsanız Instagram buton yazılarını değiştirmiş olabilir. Yazılar `extension/page.js` içindeki `LABELS` listesindedir.
+| Permission | Why |
+|---|---|
+| `https://www.instagram.com/*` | Open profiles and press the retract button |
+| `scripting` | Read the page and click buttons in the Instagram tab |
+| `storage`, `unlimitedStorage` | Keep your list, results and settings locally |
+| `alarms` | Resume long waits |
+| `notifications` | Tell you when it stops or finishes |
 
-## Testler
+## Troubleshooting
 
-```powershell
-npm test
-npm run test:e2e
-npm run test:lang
+"Confirm button not found" or "Could not read the profile state" usually means Instagram changed its button texts. They are listed in `LABELS` in [`extension/page.js`](extension/page.js).
+
+## Development
+
+No build step and no dependencies; you only need Node.js.
+
+```sh
+npm test            # parser unit tests
+npm run test:e2e    # full run in a temporary Chrome profile against a fake Instagram
+npm run test:lang   # language detection from the browser language
 ```
 
-`test:e2e`, eklentiyi geçici bir Chrome profilinde sahte bir Instagram sunucusuna karşı çalıştırır (Chrome ve `openssl` gerektirir); `test:lang` tarayıcı diline göre dil seçimini doğrular. Node.js gerekir, ek paket kurulumu yoktur. Chrome başka bir yerdeyse `CHROME_PATH` ortam değişkenini ayarlayın.
+The last two need Chrome, and `test:e2e` also needs `openssl`. Set `CHROME_PATH` if Chrome is installed somewhere else.
 
-## Dil / Language
+To add a language, add a block with the same keys to `DICT` in [`extension/i18n.js`](extension/i18n.js) and list it in `LANGUAGES`.
 
-Arayüz Türkçe ve İngilizcedir. İlk açılışta tarayıcınızın diline göre seçilir (Türkçe değilse İngilizce); Ayarlar → Dil bölümünden değiştirebilirsiniz. The interface is available in Turkish and English; the default follows your browser language and can be changed under Settings → Language. Yeni dil eklemek için `extension/i18n.js` içindeki `DICT`e aynı anahtarlarla bir blok ekleyip `LANGUAGES`e yazın.
-
-## Sorumluluk reddi / Disclaimer
-
-Bu proje bağımsızdır; Instagram veya Meta ile bağlantılı, onlar tarafından onaylanmış ya da desteklenmiş değildir. Instagram, Meta'nın ticari markasıdır. Kendi hesabınızda, kendi sorumluluğunuzda kullanın.
-
-This project is independent and is not affiliated with, endorsed by, or sponsored by Instagram or Meta. Instagram is a trademark of Meta Platforms, Inc. Use it on your own account and at your own risk.
-
-## Lisans / License
+## License
 
 [MIT](LICENSE) © 2026 haskaan
+
+Instagram is a trademark of Meta Platforms, Inc. This project is independent of Meta.
