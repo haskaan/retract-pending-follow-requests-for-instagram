@@ -37,9 +37,9 @@ This file is personal data. Do not share it or commit it to a repository. Menu n
 
 The extension is not on the Chrome Web Store; load it from source.
 
-1. Download or clone this repository.
+1. Download the zip from the [latest release](https://github.com/haskaan/retract-pending-follow-requests-for-instagram/releases/latest) and extract it (or clone this repository).
 2. Open `chrome://extensions` (or `edge://extensions`) and enable **Developer mode**.
-3. Click **Load unpacked** and select the `extension` folder.
+3. Click **Load unpacked** and select the extracted folder (the `extension` folder if you cloned).
 4. Log in to Instagram in the same browser profile, with the account the list belongs to.
 
 ## Usage
@@ -97,6 +97,10 @@ npm run test:lang   # language detection from the browser language
 The last two need Chrome, and `test:e2e` also needs `openssl`. Set `CHROME_PATH` if Chrome is installed somewhere else.
 
 To add a language, add a block with the same keys to `DICT` in [`extension/i18n.js`](extension/i18n.js) and list it in `LANGUAGES`.
+
+### Releasing a new version
+
+Bump `version` in `extension/manifest.json`, commit, then push a matching tag (`git tag v1.3.0 && git push origin main v1.3.0`). The [release workflow](.github/workflows/release.yml) packages the extension and publishes the release.
 
 ## License
 

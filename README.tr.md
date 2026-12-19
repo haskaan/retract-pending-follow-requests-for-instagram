@@ -37,9 +37,9 @@ Bu dosya kişisel veridir; paylaşmayın, depoya eklemeyin. Instagram arayüzün
 
 Eklenti Chrome Web Mağazası'nda değildir; kaynaktan yüklenir.
 
-1. Bu depoyu indirin veya klonlayın.
+1. [Son sürümdeki](https://github.com/haskaan/retract-pending-follow-requests-for-instagram/releases/latest) zip dosyasını indirip açın (veya depoyu klonlayın).
 2. `chrome://extensions` (veya `edge://extensions`) adresini açıp **Geliştirici modu**nu etkinleştirin.
-3. **Paketlenmemiş öğe yükle** ile `extension` klasörünü seçin.
+3. **Paketlenmemiş öğe yükle** ile zip'i açtığınız klasörü seçin (klonladıysanız `extension` klasörünü).
 4. Aynı tarayıcı profilinde, listenin ait olduğu Instagram hesabına giriş yapın.
 
 ## Kullanım
@@ -97,6 +97,10 @@ npm run test:lang   # tarayıcı diline göre dil seçimi
 Son ikisi Chrome, `test:e2e` ayrıca `openssl` gerektirir. Chrome başka bir yerdeyse `CHROME_PATH` değişkenini ayarlayın.
 
 Yeni dil eklemek için [`extension/i18n.js`](extension/i18n.js) içindeki `DICT`'e aynı anahtarlarla bir blok ekleyip `LANGUAGES`'a yazın.
+
+### Yeni sürüm yayınlama
+
+`extension/manifest.json` içindeki `version` değerini artırıp commit atın, sonra aynı numarayla etiket gönderin (`git tag v1.3.0 && git push origin main v1.3.0`). [Release iş akışı](.github/workflows/release.yml) eklentiyi paketleyip sürümü yayınlar.
 
 ## Lisans
 

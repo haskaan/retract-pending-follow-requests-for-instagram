@@ -1,0 +1,58 @@
+# "v1.2.3" biçiminde bir etiket gönderildiğinde eklentiyi zip'ler ve GitHub Release'e ekler.
+# Eski bir etiket için: Actions → Release → Run workflow → etiketi yazın.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag, e.g. v1.2.0'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
+
+      - name: Check that the tag matches the manifest version
+        run: |
+          version=$(node -p "require('./extension/manifest.json').version")
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match manifest version $version"
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Package the extension
+        run: |
+          mkdir -p dist
+          cd extension
+          zip -r "../dist/retract-pending-follow-requests-$TAG.zip" .
+
+      - name: Publish the release
+        run: |
+          cat > notes.md <<'NOTES'
+          Unofficial extension. Not affiliated with Instagram or Meta.
+
+          **Install:** download the zip below, extract it, open `chrome://extensions`, enable Developer mode, click **Load unpacked** and select the extracted folder.
+
+          **Kurulum:** aşağıdaki zip'i indirip bir klasöre açın, `chrome://extensions` sayfasında Geliştirici modunu açın, **Paketlenmemiş öğe yükle** ile o klasörü seçin.
+          NOTES
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip --clobber
+          else
+            gh release create "$TAG" dist/*.zip --verify-tag --title "$TAG" --notes-file notes.md
+          fi
