@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title data-i18n="appName">Retract Pending Follow Requests for Instagram</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1 data-i18n="h1">Retract Pending Follow Requests for Instagram</h1>
+    <div class="row">
+      <button id="settingsBtn" data-i18n="settings">Ayarlar</button>
+      <label class="file"><span data-i18n="chooseFile">JSON dosyası seç</span><input id="file" type="file" accept=".json,application/json"></label>
+    </div>
+  </header>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="empty" role="button" tabindex="0" data-i18n-attr="aria-label:emptyAria">
+    <p data-i18n-html="emptyMain"></p>
+    <p data-i18n="emptyLocal"></p>
+  </section>
+
+  <main id="app" hidden>
+    <section class="panel">
+      <div class="row">
+        <button id="start" class="primary" data-i18n="start">Başlat</button>
+        <button id="once" data-i18n="once">Önce 1 kişiyle dene</button>
+        <button id="pause" data-i18n="pause">Duraklat</button>
+        <span id="status" role="status"></span>
+      </div>
+      <progress id="bar" max="1" value="0"></progress>
+      <div id="counts" class="row muted"></div>
+      <form id="settings" class="row">
+        <label><span data-i18n="delay">Bekleme (sn)</span> <input name="minDelay" type="number" min="15" max="3600"></label>
+        <label>– <input name="maxDelay" type="number" min="15" max="3600" data-i18n-attr="aria-label:delayMaxAria"></label>
+        <label><span data-i18n="dailyLimit">Günlük sınır</span> <input name="dailyLimit" type="number" min="1"></label>
+        <span id="estimate" class="muted"></span>
+      </form>
+    </section>
+
+    <div class="row tools">
+      <input id="search" type="search" data-i18n-attr="placeholder:search;aria-label:searchAria">
+      <details id="filter" class="filter">
+        <summary data-i18n-attr="aria-label:filterAria"><span id="filterLabel"></span></summary>
+        <div id="filterMenu" class="menu"></div>
+      </details>
+      <button id="selectAll" data-i18n="selectAll">Görünenleri seç</button>
+      <button id="selectNone" data-i18n="selectNone">Görünenlerin seçimini kaldır</button>
+      <label><input id="follow" type="checkbox" checked> <span data-i18n="follow">Aktif satırı takip et</span></label>
+    </div>
+    <div class="row foot">
+      <span id="shown" class="muted"></span>
+      <button id="retry" data-i18n="retry">Hatalıları yeniden dene</button>
+      <span class="spacer"></span>
+      <span class="muted" data-i18n="exportLabel">Sonuçları indir:</span>
+      <button id="exportCsv" data-i18n="exportCsv">CSV</button>
+      <button id="exportXlsx" data-i18n="exportXlsx">Excel</button>
+      <button id="clear" class="danger" data-i18n="clear">Listeyi temizle</button>
+    </div>
+    <div class="list" tabindex="0" data-i18n-attr="aria-label:listAria">
+    <table>
+      <thead><tr><th></th><th data-i18n="colUser">Kullanıcı</th><th data-i18n="colName">Ad</th><th data-i18n="colDate">İstek tarihi</th><th data-i18n="colStatus">Durum</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

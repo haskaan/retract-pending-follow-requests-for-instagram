@@ -1,0 +1,25 @@
+# Kişisel veri: Instagram dışa aktarımları (asla commit etmeyin)
+pending_follow_requests*.json
+followers_and_following/
+connections/
+instagram-*.zip
+
+# Eklentiden indirilen sonuç dosyaları (kullanıcı adları içerir)
+istek-sonuclari-*
+request-results-*
+
+# Geliştirme
+node_modules/
+*.log
+.env
+.env.*
+*.pem
+*.crx
+*.zip
+
+# Editör, araç ve işletim sistemi
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

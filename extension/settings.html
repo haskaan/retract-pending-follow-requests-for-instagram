@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title data-i18n="settingsTitle">Ayarlar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <div class="row">
+      <button id="back" data-i18n="back">← Ana sayfa</button>
+      <h1 data-i18n="settingsTitle">Ayarlar</h1>
+    </div>
+  </header>
+  <section class="panel">
+    <h2 data-i18n="language">Dil</h2>
+    <div class="row">
+      <select id="lang" data-i18n-attr="aria-label:language"></select>
+      <span class="muted" data-i18n="languageHint"></span>
+    </div>
+  </section>
+  <section class="panel">
+    <h2 data-i18n="notifications">Bildirimler</h2>
+    <p class="muted" data-i18n="notifyHint"></p>
+    <form id="kinds" class="kinds"></form>
+    <div class="row">
+      <button id="test" data-i18n="testAll">Hepsi için deneme bildirimi gönder</button>
+      <span id="saved" class="muted" role="status"></span>
+    </div>
+    <p id="lastError" class="error" role="alert" hidden></p>
+    <p class="muted" data-i18n="notifyHelp"></p>
+  </section>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>
